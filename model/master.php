@@ -1,6 +1,10 @@
 <?php
 class MasterModel {
-    public function __construct(){ }
+    protected $connect;
+    public function __construct()
+    {
+        $this->connect = $GLOBALS["connect"];
+    }
 
     public static function get_all_from($table) {
         $db = new connect();

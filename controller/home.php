@@ -1,5 +1,5 @@
 <?php
-class Home {
+class home {
     public function index() {
         $model = new ModelShampoo();
         $result = $model->getDuLieu();
