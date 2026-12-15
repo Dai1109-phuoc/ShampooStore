@@ -1,37 +1,41 @@
 <?php
 class connect
 {
-    private $db;
+    private $host = "localhost";
+    private $dbname = "shampoostore";
+    private $username = "root";
+    private $password = "";
 
+    public $db = null;
     public function __construct()
     {
-        $dsn = 'mysql:host=localhost;dbname=shampoostore;charset=utf8';
-        $user = 'root';
-        $pass = '';
-
         $this->db = new PDO(
-            $dsn,
-            $user,
-            $pass,
-            [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            ]
+            "mysql:host={$this->host};dbname={$this->dbname}",
+            $this->username,
+            $this->password,
+            [PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES UTF8"]
         );
     }
 
-    public function getlist($query)
+    public function getList($sql)
     {
-        return $this->db->query($query)->fetchAll();
+        return $this->db->query($sql);
     }
 
-    public function exec($query)
+    public function getInstance($sql)
     {
-        return $this->db->exec($query);
+       $stmt = $this->getList($sql);
+       if ($stmt) {
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+       }
+       return null;
     }
 
-    public function getInstance($query)
+    public function exec($sql)
     {
-        return $this->db->query($query)->fetch();
+        return $this->db->exec($sql);
     }
+
+    
 }
+?>
