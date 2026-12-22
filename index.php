@@ -7,7 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once "config/db.php";
-require_once "model/master.php";
+require_once "model/MasterModel.php";
 require_once "config/const.php";
 
 $connect = new connect();
@@ -24,4 +24,4 @@ if (strpos($controller, "Admin") !== false)
     require_once "view/admin/layout.php";
 else
     require_once "view/layout.php";
-?>
+?>

@@ -28,12 +28,12 @@
                             <?php if (isset($_SESSION['check'])) { ?>
                                 <span>Xin chào, <strong><?php echo $_SESSION['check']; ?></strong></span>
                                 <?php if (($_SESSION['permission'] ?? '') === 'admin' || $_SESSION['check'] === 'admin') {?>
-                                    | <a href="?controller=Admin&action=index">Trang quản trị</a>
+                                    | a href="?controller=Admin&action=index">Trang quản trị</a>
                                 <?php } ?>
-                                | <a href="?controller=dangnhap&action=logout">Đăng xuất</a>
+                                | <a href="?controller=User&action=logout">Đăng xuất</a>
                             <?php } else { ?>
-                                <a href="?controller=dangnhap&action=login">Đăng nhập</a> | 
-                                <a href="?controller=dangnhap&action=register">Đăng ký</a>
+                                <a href="?controller=User&action=login">Đăng nhập</a> | 
+                                <a href="?controller=User&action=register">Đăng ký</a>
                             <?php } ?>
                         </div>
                     </div>
@@ -545,7 +545,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <?php include 'view/home/minicart.php'; ?>
+                                <?php include "view/home/minicart.php"; ?>
                                 <div class="dropdown tg-themedropdown tg-currencydropdown">
                                     <a href="javascript:void(0);" id="tg-currenty" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span>VND</span>
@@ -1255,4 +1255,4 @@
 </div>
 <!--************************************
         Wrapper End
-*************************************-->
+*************************************-->
