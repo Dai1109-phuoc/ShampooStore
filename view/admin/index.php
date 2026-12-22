@@ -28,7 +28,7 @@ if (!isset($_SESSION['check']) || $_SESSION['check'] !== 'admin') {
                 <li><a href="index.php?controller=AdminCategory&action=index" style="color: #fff; text-decoration: none;">Quản lý Danh mục</a></li>
                 <li><a href="index.php?controller=Admin&action=products" style="color: #fff; text-decoration: none;">Quản lý Sản phẩm</a></li>
                 <li><a href="index.php" style="color: #6bd098; text-decoration: none;">← Về trang chủ</a></li>
-                <li><a href="index.php?controller=dangnhap&action=logout" style="color: #ef8157; text-decoration: none;">Đăng xuất</a></li>
+                <li><a href="index.php?controller=User&action=logout" style="color: #ef8157; text-decoration: none;">Đăng xuất</a></li>
             </ul>
         </aside>
 

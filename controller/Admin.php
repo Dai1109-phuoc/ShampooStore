@@ -12,7 +12,7 @@ class Admin
 
         if (!$isAdmin) {
             echo 'Bạn không phải Admin';
-            // hoặc chuyển hướng: header('Location: index.php?controller=dangnhap&action=login');
+            // hoặc chuyển hướng: header('Location: index.php?controller=User&action=login');
             exit;
         }
     }

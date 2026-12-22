@@ -1,16 +1,27 @@
 <?php
 class ModelUser extends MasterModel
 {
-    public function addUser($email, $password, $fullname, $address, $phone)
-    {
-        $sql = "INSERT INTO user VALUES('$email', '$password', '$fullname', '$address', '$phone')";
-        return $this->connect->exec($sql);
+    public function usernameExists($username) {
+        $stmt = $this->connect->db->prepare("SELECT id FROM `user` WHERE username = ?");
+        $stmt->execute([$username]);
+        return $stmt->fetch() !== false;
     }
 
-    public function sLogin($email, $password)
+    public function addUser($username, $password)
     {
-        $sql = "SELECT * FROM user WHERE email = '$email' AND password = '$password' AND permission = 'admin'";
-        return $this->connect->getInstance($sql);
+        $stmt = $this->connect->db->prepare(
+            "INSERT INTO `user` (username, password, permission) VALUES (?, ?, 'Thành viên')"
+        );
+        return $stmt->execute([$username, md5($password)]);
+    }
+
+    public function checkLogin($username, $password)
+    {
+        $stmt = $this->connect->db->prepare(
+            "SELECT * FROM `user` WHERE username = ? AND password = ?"
+        );
+        $stmt->execute([$username, md5($password)]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 }
 ?>

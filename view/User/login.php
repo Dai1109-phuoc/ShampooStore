@@ -5,10 +5,10 @@
 
     <main id="tg-main" class="tg-main tg-haslayout">
         <div class="tg-sectionspace tg-haslayout">
-            <!-- view/dangnhap/login.php -->
+            <!-- view/User/login.php -->
             <div class="container" style="padding: 40px 15px; max-width: 480px;">
                 <h3>Đăng nhập</h3>
-                <form action="?controller=dangnhap&action=sLogin" method="POST">
+                <form action="?controller=User&action=login" method="POST">
                     <div class="form-group">
                         <label for="username">Username:</label>
                         <input type="text" name="username" id="username" class="form-control" placeholder="Nhập Username" required>

@@ -1,5 +1,5 @@
 <div id="tg-wrapper" class="tg-wrapper tg-haslayout">
-    <?php require_once 'view/particals/header.php'; ?>
+    <?php require_once 'view/partials/header.php'; ?>
 
     <main id="tg-main" class="tg-main tg-haslayout">
         <div class="tg-sectionspace tg-haslayout">
