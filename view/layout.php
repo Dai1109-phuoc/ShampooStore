@@ -1,4 +1,6 @@
-<html class="no-js">
+<!DOCTYPE html>
+<html class="no-js" lang = "zxx">
+
     <head>
 	    <meta charset="utf-8">
 	    <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -19,6 +21,7 @@
 	    <script src="public/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
     </head>
     <body class="tg-home tg-homevtwo">
+		<?php require_once "route.php" ?>
         <script src="public/js/vendor/jquery-library.js"></script>
 	    <script src="public/js/vendor/bootstrap.min.js"></script>
 	    <script src="https://maps.google.com/maps/api/js?key=AIzaSyCR-KEWAVCn52mSdeVeTqZjtqbmVJyfSus&amp;language=en"></script>
