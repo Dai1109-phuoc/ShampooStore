@@ -7,5 +7,11 @@ switch ($controller) {
     case "AdminCategory":
         $controller = new AdminCategory();
         break;
+    case "AdminShampoo":
+        $controller = new AdminShampoo();
+        break;
+    case "AdminUser":
+        $controller = new AdminUser();
+        break;
 }
 $controller->{$action}();

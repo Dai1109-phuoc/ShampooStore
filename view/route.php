@@ -1,13 +1,11 @@
 <?php
-require_once 'controller/home.php';
-
 $controllerName = strtolower($_GET['controller'] ?? 'home');
 $action = $_GET['action'] ?? 'index';
 
 switch ($controllerName) {
-    case 'dangnhap':
-        require_once 'controller/dangnhap.php';
-        $controller = new dangnhap();
+    case 'user':
+        require_once 'controller/User.php';
+        $controller = new User();
         break;
     case 'admin':
         require_once 'controller/Admin.php';
@@ -19,6 +17,7 @@ switch ($controllerName) {
         break;
     case 'home':
     default:
+        require_once 'controller/Home.php';
         $controller = new Home();
         break;
 }

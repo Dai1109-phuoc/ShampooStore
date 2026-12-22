@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once "config/db.php";
-require_once "model/master.php";
+require_once "model/MasterModel.php";
 require_once "config/const.php";
 
 $connect = new connect();

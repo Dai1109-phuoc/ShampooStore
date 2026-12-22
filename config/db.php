@@ -26,7 +26,7 @@ class connect
     {
        $stmt = $this->getList($sql);
        if ($stmt) {
-            return $stmt->fetch(PDO::FETCH_ASSOC);
+            return $this->db->query($sql)->fetch();
        }
        return null;
     }
