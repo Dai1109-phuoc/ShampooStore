@@ -4,25 +4,29 @@ function formatCurrency($price)
     $localeInfo = localeconv();
     $decimal_point = $localeInfo["decimal_point"] ?: ",";
     $thousands_sep = $localeInfo["thousands_sep"] ?: ".";
-    $symbol = "&#8363";
+    $symbol = "&#8363;";
 
-    return number_format(
-        $price,
-        2,
-        $decimal_point,
-        $thousands_sep
-    ) . " " . $symbol;
+    return number_format((float)$price, 2, $decimal_point, $thousands_sep) . " " . $symbol;
 }
 
-function flash ($name, $message)
+function flash($name, $message)
 {
-    if (isset($_SESSION["FLASH"][$name])) unset($_SESSION["FLASH"][$name]);
+    unset($_SESSION["FLASH"][$name]);
     $_SESSION["FLASH"][$name] = $message;
 }
 
 function display_flash_message($name)
 {
-    echo $_SESSION["FLASH"][$name];
-    unset($_SESSION["FLASH"][$name]);
+    if (isset($_SESSION["FLASH"][$name])) {
+        echo htmlspecialchars($_SESSION["FLASH"][$name], ENT_QUOTES, "UTF-8");
+        unset($_SESSION["FLASH"][$name]);
+    }
 }
-?>
+
+function requireAdmin()
+{
+    if (($_SESSION["permission"] ?? "") !== "admin") {
+        header("Location: ?controller=AdminUser&action=login");
+        exit;
+    }
+}

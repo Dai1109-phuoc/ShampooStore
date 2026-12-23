@@ -1,5 +1,5 @@
 <?php
-require_once 'model/master.php';
+require_once 'model/MasterModel.php';
 
 class ModelDangNhap extends MasterModel
 {

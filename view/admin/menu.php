@@ -1,3 +1,5 @@
+<?php $currentController = $_GET['controller'] ?? 'Admin'; ?>
+
 <div class="sidebar" data-color="white" data-active-color="danger">
     <div class="logo">
     <a href="https://www.creative-tim.com" class="simple-text logo-mini">
@@ -15,17 +17,23 @@
     </div>
     <div class="sidebar-wrapper">
     <ul class="nav">
-        <li class="active ">
-        <a href="./dashboard.html">
+        <li class="<?php echo (!isset($_GET['controller']) || $_GET['controller'] == 'Admin') ? 'active' : ''; ?>">
+        <a href="?controller=Admin&action=index">
             <i class="nc-icon nc-bank"></i>
             <p>Dashboard</p>
         </a>
         </li>
-        <li>
+        <li class="<?php echo (isset($_GET['controller']) && $_GET['controller'] == 'AdminCategory') ? 'active' : ''; ?>">
         <a href="?controller=AdminCategory&action=index">
             <i class="nc-icon nc-tile-56"></i>
             <p>Quản lý danh mục dau goi</p>
         </a>
+        </li>
+        <li class="<?php echo (isset($_GET['controller']) && $_GET['controller'] == 'AdminShampoo') ? 'active' : ''; ?>">
+            <a href="?controller=AdminShampoo&action=index">
+                <i class="nc-icon nc-box-2"></i>
+                <p>Quản lý sản phẩm</p>
+            </a>
         </li>
         <li>
         </li>

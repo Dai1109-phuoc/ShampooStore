@@ -20,8 +20,8 @@ if (isset($_GET["controller"], $_GET["action"])) {
     $action = "index";
 }
 
-if (strpos($controller, "Admin") !== false)
+if (stripos($controller, "Admin") === 0) {
     require_once "view/admin/layout.php";
-else
+} else {
     require_once "view/layout.php";
-?>
+}
