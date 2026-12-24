@@ -4182,8 +4182,6 @@ body.tg-comingsoonpage .tg-footerbar{position:static;}
     object-fit: cover;
     object-position: center;
 }
-<<<<<<< HEAD
-=======
 /* Ảnh trong menu danh mục */
 img[src="public/images/img-02.png"] {
     max-width: 100%;
@@ -4208,4 +4206,3 @@ img[src="public/images/img-02.png"] {
     float: none;
     margin: 0 auto;
 }
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e

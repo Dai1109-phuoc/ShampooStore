@@ -145,11 +145,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -204,11 +200,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -263,11 +255,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -322,11 +310,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -381,11 +365,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="Dầu gội thảo dược" alt="Dầu gội thảo dược"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -440,11 +420,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -499,11 +475,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-<<<<<<< HEAD
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
-=======
                                                                 <figure><img src="public/images/img-02.png" alt="image description"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -562,10 +534,6 @@
                                 </div>
                             </nav>
                             <div class="tg-wishlistandcart">
-<<<<<<< HEAD
-                                <?php include "view/home/miniwishlist.php"; ?>
-                                <?php include "view/home/minicart.php"; ?>
-=======
                                 <div class="dropdown tg-themedropdown tg-wishlistdropdown">
                                     <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span class="tg-themebadge">3</span>
@@ -625,7 +593,6 @@
                                         </div>
                                     </div>
                                 </div>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                 <div class="dropdown tg-themedropdown tg-currencydropdown">
                                     <a href="javascript:void(0);" id="tg-currenty" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span>VND</span>
@@ -738,20 +705,11 @@
                     </div>
                 </div>
             </div>
-<<<<<<< HEAD
-        </section>
-        <!--************************************
-                Best Selling End
-        *************************************-->
-
-        <!--************************************
-=======
         </sect
            
         
 
        
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                 Featured Item Start
         *************************************-->
         <section class="tg-bglight tg-haslayout">
@@ -759,11 +717,7 @@
                 <div class="row">
                     <div class="tg-featureditm">
                         <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 hidden-sm hidden-xs">
-<<<<<<< HEAD
-                            <figure><img src="public/images/img-02.png" alt="image description"></figure>
-=======
                             <figure><img src="public/images/img-02.png" alt="Dầu gội thảo dược"></figure>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                             <div class="tg-featureditmcontent">

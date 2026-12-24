@@ -530,10 +530,6 @@
                                 </div>
                             </nav>
                             <div class="tg-wishlistandcart">
-<<<<<<< HEAD
-                                <?php include "view/home/miniwishlist.php"; ?>
-                                <?php include "view/home/minicart.php"; ?>
-=======
                                 <div class="dropdown tg-themedropdown tg-wishlistdropdown">
                                     <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span class="tg-themebadge">3</span>
@@ -593,7 +589,6 @@
                                         </div>
                                     </div>
                                 </div>
->>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                 <div class="dropdown tg-themedropdown tg-currencydropdown">
                                     <a href="javascript:void(0);" id="tg-currenty" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span>VND</span>
