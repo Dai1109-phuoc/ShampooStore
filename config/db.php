@@ -7,22 +7,28 @@ class connect
     private $password = "";
 
     public $db = null;
+
     public function __construct()
     {
         $this->db = new PDO(
-            "mysql:host={$this->host};dbname={$this->dbname}",
+            "mysql:host={$this->host};dbname={$this->dbname};charset=utf8",
             $this->username,
             $this->password,
-            [PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES UTF8"]
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]
         );
     }
 
-    public function getList($sql)
+    public function getList($sql, $params = [])
     {
-        return $this->db->query($sql);
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return $stmt;
     }
 
-    public function getInstance($sql)
+    public function getInstance($sql, $params = [])
     {
        $stmt = $this->getList($sql);
        if ($stmt) {
@@ -31,11 +37,9 @@ class connect
        return null;
     }
 
-    public function exec($sql)
+    public function exec($sql, $params = [])
     {
-        return $this->db->exec($sql);
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute($params);
     }
-
-    
 }
-?>

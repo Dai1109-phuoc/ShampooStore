@@ -15,3 +15,4 @@ switch ($controller) {
         break;
 }
 $controller->{$action}();
+?>
