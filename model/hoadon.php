@@ -106,6 +106,21 @@ class ModelHoaDon extends MasterModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Chỉ sửa thông tin giao nhận, không đụng tới tiền và trạng thái
+    public static $editable = ['Chờ xác nhận', 'Đã xác nhận'];
+
+    public function updateInfo($id, array $o)
+    {
+        $stmt = $this->connect->db->prepare(
+            "UPDATE hoaDon SET fullName = ?, Phone = ?, Province = ?, Address = ?, Payment_Method = ?
+             WHERE Id_HoaDon = ? AND Status IN (?, ?)"
+        );
+        return $stmt->execute(array_merge(
+            [$o['fullName'], $o['phone'], $o['province'], $o['address'], $o['payment'], (int)$id],
+            self::$editable
+        ));
+    }
+
     public function updateStatus($id, $status)
     {
         if (!isset(self::$statuses[$status])) {

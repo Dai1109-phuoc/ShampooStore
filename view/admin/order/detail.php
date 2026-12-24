@@ -88,6 +88,40 @@ $allowedNext = $nextStatusMap[$st] ?? [];
                                 </div>
                             </div>
 
+                            <?php if ($canEdit) { $h = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }; ?>
+                            <details style="margin-bottom:24px">
+                                <summary class="btn btn-sm btn-outline-primary">Sửa thông tin hóa đơn</summary>
+                                <form method="post" action="?controller=AdminOrder&action=updateInfo" class="info-box">
+                                    <input type="hidden" name="id" value="<?php echo (int)$order['Id_HoaDon']; ?>">
+                                    <input type="hidden" name="csrf" value="<?php echo $h($_SESSION['csrf']); ?>">
+                                    <div class="order-info-grid">
+                                        <label>Họ tên
+                                            <input class="form-control" name="fullName" required maxlength="50" value="<?php echo $h($order['fullName']); ?>"></label>
+                                        <label>Số điện thoại
+                                            <input class="form-control" name="phone" required pattern="0[0-9]{9,10}" value="<?php echo $h($order['Phone']); ?>"></label>
+                                        <label>Tỉnh / thành phố
+                                            <select class="form-control" name="province" required>
+                                                <option value="">Chọn tỉnh / thành phố</option>
+                                                <?php foreach ($shop['provinces'] as $p) { ?>
+                                                <option <?php echo $p === $order['Province'] ? 'selected' : ''; ?>><?php echo $h($p); ?></option>
+                                                <?php } ?>
+                                            </select></label>
+                                        <label>Địa chỉ cụ thể
+                                            <input class="form-control" name="address" required maxlength="200" value="<?php echo $h($order['Address']); ?>"></label>
+                                        <label>Phương thức thanh toán
+                                            <select class="form-control" name="payment">
+                                                <?php foreach ($shop['payment'] as $code => $m) { ?>
+                                                <option value="<?php echo $h($code); ?>" <?php echo $code === $pay ? 'selected' : ''; ?>><?php echo $h($m['name']); ?></option>
+                                                <?php } ?>
+                                            </select></label>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm btn-primary">Lưu thay đổi</button>
+                                </form>
+                            </details>
+                            <?php } else { ?>
+                                <p class="text-muted">Đơn ở trạng thái <?php echo htmlspecialchars($st); ?> nên không sửa được thông tin.</p>
+                            <?php } ?>
+
                             <h5 style="margin-bottom:12px">Sản phẩm trong đơn</h5>
                             <div class="table-responsive" style="margin-bottom:16px">
                                 <table class="table item-table">

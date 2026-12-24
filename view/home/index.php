@@ -28,7 +28,7 @@
                             <?php if (isset($_SESSION['check'])) { ?>
                                 <span>Xin chào, <strong><?php echo $_SESSION['check']; ?></strong></span>
                                 <?php if (($_SESSION['permission'] ?? '') === 'admin' || $_SESSION['check'] === 'admin') {?>
-                                    | a href="?controller=Admin&action=index">Trang quản trị</a>
+                                    | <a href="?controller=Admin&action=index">Trang quản trị</a>
                                 <?php } ?>
                                 | <a href="?controller=User&action=logout">Đăng xuất</a>
                             <?php } else { ?>
