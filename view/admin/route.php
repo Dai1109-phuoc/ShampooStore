@@ -13,6 +13,12 @@ switch ($controller) {
     case "AdminUser":
         $controller = new AdminUser();
         break;
+    case "AdminOrder":
+        $controller = new AdminOrder();
+        break;
+    default:
+        $controller = new Admin();
+        $action = 'index';
 }
 $controller->{$action}();
 ?>
