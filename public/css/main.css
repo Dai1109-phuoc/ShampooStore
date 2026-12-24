@@ -4182,3 +4182,16 @@ body.tg-comingsoonpage .tg-footerbar{position:static;}
     object-fit: cover;
     object-position: center;
 }
+/* Ảnh trong menu danh mục */
+img[src="public/images/img-02.png"] {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+/* Đưa chữ lại gần ảnh trong menu */
+@media (min-width: 1200px) {
+    .mega-menu .tg-themetabcontent > div ul li .tg-textbox {
+        float: left;
+        margin-left: 30px;
+    }
+}

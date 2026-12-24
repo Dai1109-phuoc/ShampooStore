@@ -145,7 +145,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -200,7 +200,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -255,7 +255,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -310,7 +310,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -365,7 +365,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="Dầu gội thảo dược" alt="Dầu gội thảo dược"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -420,7 +420,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -475,7 +475,7 @@
                                                         </ul>
                                                         <ul>
                                                             <li>
-                                                                <figure><img src="public/images/img-01.png" alt="image description"></figure>
+                                                                <figure><img src="public/images/img-02.png" alt="image description"></figure>
                                                                 <div class="tg-textbox">
                                                                     <h3>More Than<span>500+</span>Sản phẩm chăm sóc tóc & cơ thể</h3>
                                                                     <div class="tg-description">
@@ -718,7 +718,7 @@
                 <div class="row">
                     <div class="tg-featureditm">
                         <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 hidden-sm hidden-xs">
-                            <figure><img src="public/images/img-02.png" alt="image description"></figure>
+                            <figure><img src="src="public/images/img-02.png" alt="Dầu gội thảo dược"" alt="image description"></figure>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                             <div class="tg-featureditmcontent">
