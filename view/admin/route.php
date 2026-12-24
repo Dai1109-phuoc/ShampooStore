@@ -13,6 +13,7 @@ switch ($controller) {
     case "AdminUser":
         $controller = new AdminUser();
         break;
+<<<<<<< HEAD
     case "AdminOrder":
         $controller = new AdminOrder();
         break;
@@ -22,3 +23,8 @@ switch ($controller) {
 }
 $controller->{$action}();
 ?>
+=======
+}
+$controller->{$action}();
+?>
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e

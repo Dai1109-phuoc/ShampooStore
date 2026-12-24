@@ -4182,3 +4182,30 @@ body.tg-comingsoonpage .tg-footerbar{position:static;}
     object-fit: cover;
     object-position: center;
 }
+<<<<<<< HEAD
+=======
+/* Ảnh trong menu danh mục */
+img[src="public/images/img-02.png"] {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+/* Đưa chữ lại gần ảnh trong menu */
+@media (min-width: 1200px) {
+    .mega-menu .tg-themetabcontent > div ul li .tg-textbox {
+        float: left;
+        margin-left: 30px;
+    }
+}
+/* Ảnh Featured nằm gọn trong nền xám */
+.tg-featureditm figure {
+    margin: 50px 0;
+}
+.tg-featureditm figure img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    float: none;
+    margin: 0 auto;
+}
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e

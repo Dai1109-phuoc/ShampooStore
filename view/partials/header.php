@@ -530,8 +530,70 @@
                                 </div>
                             </nav>
                             <div class="tg-wishlistandcart">
+<<<<<<< HEAD
                                 <?php include "view/home/miniwishlist.php"; ?>
                                 <?php include "view/home/minicart.php"; ?>
+=======
+                                <div class="dropdown tg-themedropdown tg-wishlistdropdown">
+                                    <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <span class="tg-themebadge">3</span>
+                                        <i class="icon-heart"></i>
+                                    </a>
+                                    <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-wishlisst">
+                                        <div class="tg-description">
+                                            <p>Chưa có sản phẩm nào trong danh sách yêu thích!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dropdown tg-themedropdown tg-minicartdropdown">
+                                    <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <span class="tg-themebadge">3</span>
+                                        <i class="icon-cart"></i>
+                                    </a>
+                                    <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-minicart">
+                                        <div class="tg-minicartbody">
+                                            <div class="tg-minicarproduct">
+                                                <figure>
+                                                    <img src="public/images/img-01.jpg" alt="image description">
+                                                </figure>
+                                                <div class="tg-minicarproductdata">
+                                                    <h5><a href="javascript:void(0);">Dầu gội Dove phục hồi hư tổn</a></h5>
+                                                    <h6><a href="javascript:void(0);">145.000đ</a></h6>
+                                                </div>
+                                            </div>
+                                            <div class="tg-minicarproduct">
+                                                <figure>
+                                                    <img src="public/images/img-02.jpg" alt="image description">
+                                                </figure>
+                                                <div class="tg-minicarproductdata">
+                                                    <h5><a href="javascript:void(0);">Sữa tắm Romano hương gỗ</a></h5>
+                                                    <h6><a href="javascript:void(0);">139.000đ</a></h6>
+                                                </div>
+                                            </div>
+                                            <div class="tg-minicarproduct">
+                                                <figure>
+                                                    <img src="public/images/img-03.jpg" alt="image description">
+                                                </figure>
+                                                <div class="tg-minicarproductdata">
+                                                    <h5><a href="javascript:void(0);">Dầu gội thảo dược bưởi & sả chanh</a></h5>
+                                                    <h6><a href="javascript:void(0);">165.000đ</a></h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tg-minicartfoot">
+                                            <a class="tg-btnemptycart" href="javascript:void(0);">
+                                                <i class="fa fa-trash-o"></i>
+                                                <span>Xóa giỏ hàng</span>
+                                            </a>
+                                            <span class="tg-subtotal">Subtotal: <strong>449.000đ</strong></span>
+                                            <div class="tg-btns">
+                                                <a class="tg-btn tg-active" href="javascript:void(0);">Xem giỏ hàng</a>
+                                                <a class="tg-btn" href="javascript:void(0);">Thanh toán</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
                                 <div class="dropdown tg-themedropdown tg-currencydropdown">
                                     <a href="javascript:void(0);" id="tg-currenty" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <span>VND</span>

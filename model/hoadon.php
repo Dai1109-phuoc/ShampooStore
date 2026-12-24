@@ -3,6 +3,7 @@ require_once 'model/MasterModel.php';
 
 class ModelHoaDon extends MasterModel
 {
+<<<<<<< HEAD
     public static $statuses = [
         'Chờ xác nhận'   => ['label' => 'Chờ xác nhận',   'color' => '#f5a623', 'badge' => 'warning'],
         'Đã xác nhận'    => ['label' => 'Đã xác nhận',    'color' => '#2d9cdb', 'badge' => 'info'],
@@ -12,10 +13,15 @@ class ModelHoaDon extends MasterModel
     ];
 
     public function taoDonHang(array $o, array $items)
+=======
+    // Lưu hoaDon trước, lấy lastInsertId rồi lưu từng dòng vào chiTietHD
+    public function taoHoaDon($fullName, $address, $phone, $cart)
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
     {
         $db = $this->connect->db;
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
+<<<<<<< HEAD
         for ($try = 0; $try < 5; $try++) {
             $code = $this->sinhMaDon();
             $db->beginTransaction();
@@ -139,3 +145,30 @@ class ModelHoaDon extends MasterModel
     }
 }
 ?>
+=======
+        $total = 0;
+        foreach ($cart as $item) {
+            $total += $item['price'] * $item['sl'];
+        }
+
+        $db->beginTransaction(); // lỗi giữa chừng thì không lưu gì cả
+        try {
+            $stmt = $db->prepare("INSERT INTO hoaDon (fullName, Address, Phone, Total) VALUES (?, ?, ?, ?)");
+            $stmt->execute([$fullName, $address, $phone, $total]);
+            $idHoaDon = $db->lastInsertId();
+
+            $stmt = $db->prepare("INSERT INTO chiTietHD (Id_HoaDon, Id_Product, Title, Price, Quantity) VALUES (?, ?, ?, ?, ?)");
+            foreach ($cart as $item) {
+                $stmt->execute([$idHoaDon, $item['id'], $item['title'], $item['price'], $item['sl']]);
+            }
+
+            $db->commit();
+            return $idHoaDon;
+        } catch (Exception $e) {
+            $db->rollBack();
+            throw $e;
+        }
+    }
+}
+?>
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e

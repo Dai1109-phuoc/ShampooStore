@@ -1,6 +1,9 @@
 <?php
 require_once 'model/ModelShampoo.php';
+<<<<<<< HEAD
 require_once 'model/hoadon.php';
+=======
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
 
 class Home
 {
@@ -22,6 +25,7 @@ class Home
         }
     }
 
+<<<<<<< HEAD
     /* ---------------- Giỏ hàng ---------------- */
 
     // Chỉ chấp nhận mã sản phẩm hợp lệ (chặn SQL injection) rồi lấy từ database
@@ -291,6 +295,41 @@ class Home
         }
         $order = $_SESSION['last_order'];
         require_once 'view/home/order_success.php';
+=======
+    public function addCart()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+            {
+                $id = $_POST['id'];
+                $title = $_POST['title'];
+                $price = $_POST['price'];
+                $img = $_POST['img'];
+                $sl = isset($_POST['num-product']) ? (int)$_POST['num-product'] : 1;
+
+                if ($sl < 1) {
+                    $sl = 1;
+                }
+
+                if (!isset($_SESSION['cart'])) {
+                    $_SESSION['cart'] = [];
+                }
+
+                if (isset($_SESSION['cart'][$id])) {
+                    $_SESSION['cart'][$id]['sl'] = (int)$_SESSION['cart'][$id]['sl'] + $sl;
+                } else {
+                    $_SESSION['cart'][$id] = [
+                        'id' => $id,
+                        'title' => $title,
+                        'price' => $price,
+                        'img' => $img,
+                        'sl' => $sl
+                    ];
+                }
+            }
+
+            header('Location: ?controller=Home&action=cartDetail');
+            exit;
+>>>>>>> a04a25f02218fabcd21d3e433d445da676e0bc4e
     }
 }
 ?>
