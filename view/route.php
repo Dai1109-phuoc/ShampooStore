@@ -22,13 +22,9 @@ switch ($controllerName) {
         break;
 }
 
-];
-
-$route = $routes[$controllerKey] ?? $routes['home'];
-require_once $route['file'];
-$controller = new $route['class']();
-
-if (!in_array($action, $route['actions'], true)) {
-    $action = 'index';
+if (method_exists($controller, $action)) {
+    $controller->{$action}();
+} else {
+    $controller->index();
 }
-$controller->{$action}();
+?>
