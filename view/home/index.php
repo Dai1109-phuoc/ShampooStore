@@ -762,8 +762,8 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/img-01.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/img-01.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><img src="public/images/blog/img-01.jpg" alt="image description"></div>
+                                                    <div class="tg-backcover"><img src="public/images/blog/img-01.jpg" alt="image description"></div>
                                                 </div>
                                                 <a class="tg-btnaddtowishlist" href="javascript:void(0);">
                                                     <i class="icon-heart"></i>
@@ -786,8 +786,8 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/img-02.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/img-02.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><img src="public/images/blog/img-02.jpg" alt="image description"></div>
+                                                    <div class="tg-backcover"><img src="public/images/blog/img-02.jpg" alt="image description"></div>
                                                 </div>
                                                 <a class="tg-btnaddtowishlist" href="javascript:void(0);">
                                                     <i class="icon-heart"></i>
@@ -799,7 +799,7 @@
                                                     <li><a href="javascript:void(0);">Sữa tắm nam</a></li>
                                                 </ul>
                                                 <div class="tg-booktitle">
-                                                    <h3><a href="javascript:void(0);">Sữa tắm Romano hương gỗ</a></h3>
+                                                    <h3><a href="javascript:void(0);">Sữa tắm Romano</a></h3>
                                                 </div>
                                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Romano</a></span>
                                                 <span class="tg-stars"><span></span></span>
@@ -810,8 +810,8 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/img-03.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/img-03.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><img src="public/images/blog/img-03.jpg" alt="image description"></div>
+                                                    <div class="tg-backcover"><img src="public/images/blog/img-03.jpg" alt="image description"></div>
                                                 </div>
                                                 <a class="tg-btnaddtowishlist" href="javascript:void(0);">
                                                     <i class="icon-heart"></i>
@@ -823,7 +823,7 @@
                                                     <li><a href="javascript:void(0);">Thảo dược</a></li>
                                                 </ul>
                                                 <div class="tg-booktitle">
-                                                    <h3><a href="javascript:void(0);">Dầu gội bưởi & sả chanh</a></h3>
+                                                    <h3><a href="javascript:void(0);">Dầu gội bưởi</a></h3>
                                                 </div>
                                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Sunsilk</a></span>
                                                 <span class="tg-stars"><span></span></span>
@@ -911,21 +911,21 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/img-01.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><img src="public/images/blog/img-04.jpg" alt="image description"></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
-                                            <p>Nuôi dưỡng tóc mềm mượt và hỗ trợ giảm khô xơ sau mỗi lần gội.</p>
+                                            
                                         </div>
-                                        <strong class="tg-bookpage">Dung tích: 640g</strong>
-                                        <strong class="tg-bookcategory">Danh mục: Dầu gội</strong>
-                                        <strong class="tg-bookprice">Giá: 145.000đ</strong>
+                                        <strong class="tg-bookpage">Dung tích: 280g</strong>
+                                        <strong class="tg-bookcategory">Danh mục: Da mặt </strong>
+                                        <strong class="tg-bookprice">Giá: 165.000đ</strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Dầu gội Dove phục hồi</a></h3>
+                                        <h3><a href="javascript:void(0);">Tẩy Tế Bào Chết Dove Hoa Anh Đào</a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Dove</a></span>
                                     <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
@@ -939,21 +939,21 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/img-02.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><img src="public/images/blog/img-06.jpg" alt="image description"></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
-                                            <p>Làm sạch sâu, mang lại cảm giác mát lạnh và lưu hương nam tính.</p>
+                                           
                                         </div>
-                                        <strong class="tg-bookpage">Dung tích: 650g</strong>
-                                        <strong class="tg-bookcategory">Danh mục: Sữa tắm nam</strong>
-                                        <strong class="tg-bookprice">Giá: 139.000đ</strong>
+                                        <strong class="tg-bookpage">Dung tích: 50ml</strong>
+                                        <strong class="tg-bookcategory">Danh mục: Lăng nách</strong>
+                                        <strong class="tg-bookprice">Giá: 80.000đ</strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Sữa tắm Romano hương gỗ</a></h3>
+                                        <h3><a href="javascript:void(0);">Lăn Khử Mùi Romano Classic</a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Romano</a></span>
                                     <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
@@ -967,21 +967,21 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/img-03.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><img src="public/images/blog/img-05.jpg" alt="image description"></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
-                                            <p>Chiết xuất thảo dược thiên nhiên dịu nhẹ cho da đầu, giảm gãy rụng.</p>
+                                            
                                         </div>
-                                        <strong class="tg-bookpage">Dung tích: 500ml</strong>
-                                        <strong class="tg-bookcategory">Danh mục: Thảo dược</strong>
-                                        <strong class="tg-bookprice">Giá: 165.000đ</strong>
+                                        <strong class="tg-bookpage">Dung tích: 631ml</strong>
+                                        <strong class="tg-bookcategory">Danh mục: Dầu gội</strong>
+                                        <strong class="tg-bookprice">Giá: 279.000đ</strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Dầu gội bưởi & sả chanh</a></h3>
+                                        <h3><a href="javascript:void(0);">Dầu gội </a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Sunsilk</a></span>
                                     <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
@@ -989,6 +989,7 @@
                                         <em>Add To Basket</em>
                                     </a>
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -1002,7 +1003,7 @@
         <!--************************************
                 Testimonials Start
         *************************************-->
-        <section class="tg-parallax tg-bgtestimonials tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="public/images/parallax/bgparallax-05.jpg">
+        <section class="tg-parallax tg-bgtestimonials tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="public/images/parallax/bgparallax-04.jpg">
             <div class="tg-sectionspace tg-haslayout">
                 <div class="container">
                     <div class="row">
@@ -1037,21 +1038,7 @@
         <!--************************************
                 Call to Action Start
         *************************************-->
-        <section class="tg-parallax tg-bgcalltoaction tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="public/images/parallax/bgparallax-06.jpg">
-            <div class="tg-sectionspace tg-haslayout">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                            <div class="tg-calltoaction">
-                                <h2>Ưu đãi chăm sóc cơ thể mỗi tuần</h2>
-                                <h3>Khám phá các combo dầu gội, sữa tắm và tinh dầu nước hoa với giá tốt nhất.</h3>
-                                <a class="tg-btn tg-active" href="javascript:void(0);">Read More</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        
         <!--************************************
                 Call to Action End
         *************************************-->
@@ -1070,7 +1057,7 @@
                     </div>
                     <div id="tg-postslider" class="tg-postslider tg-blogpost owl-carousel">
                         <article class="item tg-post">
-                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-01.jpg" alt="image description"></a></figure>
+                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-07.jpg" alt="image description"></a></figure>
                             <div class="tg-postcontent">
                                 <ul class="tg-bookscategories">
                                     <li><a href="javascript:void(0);">Chăm sóc tóc</a></li>
@@ -1087,7 +1074,7 @@
                             </div>
                         </article>
                         <article class="item tg-post">
-                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-02.jpg" alt="image description"></a></figure>
+                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-08.jpg" alt="image description"></a></figure>
                             <div class="tg-postcontent">
                                 <ul class="tg-bookscategories">
                                     <li><a href="javascript:void(0);">Chăm sóc da</a></li>
@@ -1104,7 +1091,7 @@
                             </div>
                         </article>
                         <article class="item tg-post">
-                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-03.jpg" alt="image description"></a></figure>
+                            <figure><a href="javascript:void(0);"><img src="public/images/blog/img-09.jpg" alt="image description"></a></figure>
                             <div class="tg-postcontent">
                                 <ul class="tg-bookscategories">
                                     <li><a href="javascript:void(0);">Thảo dược</a></li>
