@@ -4195,3 +4195,14 @@ img[src="public/images/img-02.png"] {
         margin-left: 30px;
     }
 }
+/* Ảnh Featured nằm gọn trong nền xám */
+.tg-featureditm figure {
+    margin: 50px 0;
+}
+.tg-featureditm figure img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    float: none;
+    margin: 0 auto;
+}

@@ -705,12 +705,11 @@
                     </div>
                 </div>
             </div>
-        </section>
-        <!--************************************
-                Best Selling End
-        *************************************-->
+        </sect
+           
+        
 
-        <!--************************************
+       
                 Featured Item Start
         *************************************-->
         <section class="tg-bglight tg-haslayout">
@@ -718,7 +717,7 @@
                 <div class="row">
                     <div class="tg-featureditm">
                         <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 hidden-sm hidden-xs">
-                            <figure><img src="src="public/images/img-02.png" alt="Dầu gội thảo dược"" alt="image description"></figure>
+                            <figure><img src="public/images/img-02.png" alt="Dầu gội thảo dược"></figure>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                             <div class="tg-featureditmcontent">
