@@ -2,7 +2,7 @@
 class connect
 {
     private $host = "localhost";
-    private $dbname = "shampoostore";
+    private $dbname = "shampoo";
     private $username = "root";
     private $password = "";
 

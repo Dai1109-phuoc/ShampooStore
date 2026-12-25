@@ -23,9 +23,15 @@ function display_flash_message($name)
     }
 }
 
+// Quyền admin: đăng nhập (có session check) VÀ permission = 'admin' trong bảng user
+function isAdminSession()
+{
+    return isset($_SESSION["check"]) && ($_SESSION["permission"] ?? "") === "admin";
+}
+
 function requireAdmin()
 {
-    if (($_SESSION["permission"] ?? "") !== "admin") {
+    if (!isAdminSession()) {
         header("Location: ?controller=AdminUser&action=login");
         exit;
     }

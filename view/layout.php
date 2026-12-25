@@ -18,6 +18,7 @@
 	    <link rel="stylesheet" href="public/css/main.css">
 	    <link rel="stylesheet" href="public/css/color.css">
 	    <link rel="stylesheet" href="public/css/responsive.css">
+	    <link rel="stylesheet" href="public/css/nav-layout.css">
 	    <script src="public/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
 </head>
 

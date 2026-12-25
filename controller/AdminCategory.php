@@ -4,6 +4,11 @@ require_once "./model/ModelCategory.php";
 
 class AdminCategory
 {
+    public function __construct()
+    {
+        requireAdmin();
+    }
+
     public function index()
     {
         $model = new ModelCategory();
@@ -14,45 +19,66 @@ class AdminCategory
     public function edit()
     {
         $model = new ModelCategory();
+        $id = $_GET["id"] ?? "";
+        $isEdit = $id !== "";
 
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
-            $cat_id = trim($_POST["cat_id"] ?? "");
-            $cat_name = trim($_POST["cat_name"] ?? "");
+            $name = trim($_POST["cat_name"] ?? "");
+            $redirect = "?controller=AdminCategory&action=edit" . ($isEdit ? "&id=" . urlencode($id) : "");
 
-            if ($cat_id === "" || $cat_name === "") {
-                flash("error", "Vui long nhap day du ma va ten danh muc");
-                header("Location: ?controller=AdminCategory&action=edit" . (isset($_GET["id"]) ? "&id=" . urlencode($_GET["id"]) : ""));
+            if ($name === "" || mb_strlen($name) > 30) {
+                flash("error", "Tên danh mục không được trống (tối đa 30 ký tự).");
+                header("Location: " . $redirect);
                 exit;
             }
 
-            if (isset($_GET["id"])) {
-                $id = $_GET["id"];
-                if ($model->updateCategory($id, $cat_id, $cat_name)) {
-                    flash("success", "Cap nhat danh muc thanh cong");
-                } else {
-                    flash("error", "Cap nhat danh muc khong thanh cong");
-                }
-            } else {
-                if (!$model->getCategoryById($cat_id)) {
-                    if ($model->insertCategory($cat_id, $cat_name)) {
-                        flash("success", "Them danh muc thanh cong");
+            try {
+                if ($isEdit) {
+                    // Sửa: chỉ đổi tên, mã danh mục giữ nguyên
+                    if ($model->updateCategory($id, $name)) {
+                        flash("success", "Cập nhật danh mục thành công");
                     } else {
-                        flash("error", "Them danh muc khong thanh cong");
+                        flash("error", "Cập nhật danh mục không thành công");
                     }
                 } else {
-                    flash("error", "Ma danh muc da ton tai");
+                    $catId = trim($_POST["cat_id"] ?? "");
+                    if (!preg_match('/^[A-Za-z0-9_-]{1,5}$/', $catId)) {
+                        flash("error", "Mã danh mục chỉ gồm chữ không dấu, số, _ hoặc -, tối đa 5 ký tự.");
+                        header("Location: " . $redirect);
+                        exit;
+                    }
+                    $existing = $model->getCategoryById($catId);
+                    if ($existing && (int)$existing["deleted"] === 0) {
+                        flash("error", "Mã danh mục đã tồn tại");
+                    } elseif ($existing) {
+                        // Mã từng bị xóa mềm: khôi phục với tên mới
+                        $model->restoreCategory($catId, $name);
+                        flash("success", "Đã thêm lại danh mục (mã này đã bị xóa trước đó)");
+                    } elseif ($model->insertCategory($catId, $name)) {
+                        flash("success", "Thêm danh mục thành công");
+                    } else {
+                        flash("error", "Thêm danh mục không thành công");
+                    }
                 }
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+                // cat_name có ràng buộc UNIQUE nên có thể trùng tên
+                flash("error", "Tên danh mục đã tồn tại");
             }
 
             header("Location: ?controller=AdminCategory&action=index");
             exit;
         }
 
-        if (isset($_GET["id"])) {
-            $id = $_GET["id"];
+        $result = null;
+        if ($isEdit) {
             $result = $model->getCategoryById($id);
+            if (!$result) {
+                flash("error", "Không tìm thấy danh mục");
+                header("Location: ?controller=AdminCategory&action=index");
+                exit;
+            }
         }
-
         require_once "./view/admin/category/edit.php";
     }
 
@@ -60,13 +86,11 @@ class AdminCategory
     {
         $id = $_GET["id"] ?? "";
         $model = new ModelCategory();
-
         if ($id !== "" && $model->deleteCategory($id)) {
-            flash("success", "Xoa danh muc thanh cong");
+            flash("success", "Xóa danh mục thành công");
         } else {
-            flash("error", "Xoa danh muc khong thanh cong");
+            flash("error", "Xóa danh mục không thành công");
         }
-
         header("Location: ?controller=AdminCategory&action=index");
         exit;
     }

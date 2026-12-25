@@ -1,0 +1,73 @@
+/*
+ * Căn lại thanh điều hướng trên máy tính (từ 992px trở lên).
+ * Danh mục và khối giỏ hàng / yêu thích đứng sát nhau trên cùng một hàng,
+ * cả nhóm căn giữa thanh. Màn hình nhỏ giữ nguyên theo responsive.css của theme.
+ */
+@media (min-width: 992px) {
+  /* Mở rộng vùng thanh điều hướng theo màn hình, thay vì bị giới hạn 1170px */
+  .tg-navigationarea > .container {
+    width: 96vw;
+    max-width: 1600px;
+  }
+
+  /* Menu và giỏ hàng là hai nhóm liền nhau, căn giữa cả nhóm */
+  .tg-navigationholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tg-navigationholder > .tg-nav {
+    float: none;
+    width: auto;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .tg-navigationholder > .tg-wishlistandcart {
+    float: none;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    position: static;
+    margin-left: 14px;
+  }
+
+  /* Menu co theo nội dung (không kéo giãn), các mục nằm sát nhau */
+  #tg-nav {
+    line-height: normal;
+    font-size: 13px;
+  }
+  #tg-nav .tg-navigation {
+    float: none;
+    width: auto;
+    text-align: left;
+  }
+  #tg-nav .tg-navigation > ul {
+    float: none;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;            /* chỉ xuống dòng khi màn hình quá hẹp */
+    justify-content: flex-start;
+    align-items: center;
+  }
+  #tg-nav .tg-navigation > ul > li {
+    float: none;
+    padding: 0 6px;
+  }
+  #tg-nav .tg-navigation > ul > li > a {
+    display: block;
+    padding: 17px 3px;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+}
+
+/* Màn hình trung bình: cỡ chữ nhỏ hơn để các danh mục vẫn nằm trên một hàng */
+@media (min-width: 992px) and (max-width: 1279px) {
+  #tg-nav {
+    font-size: 12px;
+  }
+  #tg-nav .tg-navigation > ul > li {
+    padding: 0 4px;
+  }
+}

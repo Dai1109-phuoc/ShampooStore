@@ -1,24 +1,19 @@
 <?php
-require_once "controller/{$controller}.php";
-switch ($controller) {
-    case "Admin":
-        $controller = new Admin();
-        break;
-    case "AdminCategory":
-        $controller = new AdminCategory();
-        break;
-    case "AdminShampoo":
-        $controller = new AdminShampoo();
-        break;
-    case "AdminUser":
-        $controller = new AdminUser();
-        break;
-    case "AdminOrder":
-        $controller = new AdminOrder();
-        break;
-    default:
-        $controller = new Admin();
-        $action = 'index';
+// Chỉ cho phép gọi các controller admin đã khai báo (chống nạp file tùy ý qua URL)
+$adminControllers = ["Admin", "AdminShampoo", "AdminCategory", "AdminUser", "AdminOrder"];
+
+if (!in_array($controller, $adminControllers, true)) {
+    $controller = "Admin";
+    $action = "index";
 }
-$controller->{$action}();
-?>
+
+require_once "controller/{$controller}.php";
+$controllerObj = new $controller();
+
+// Action không tồn tại hoặc là hàm nội bộ (bắt đầu bằng "_") thì về trang chính
+if (!method_exists($controllerObj, $action) || strpos($action, "_") === 0) {
+    header("Location: ?controller=Admin&action=index");
+    exit;
+}
+
+$controllerObj->{$action}();

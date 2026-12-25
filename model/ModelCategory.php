@@ -1,38 +1,45 @@
 <?php
 class ModelCategory extends MasterModel
 {
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
+    // Trả về statement, chỉ lấy danh mục chưa bị xóa mềm
     public function getCategories()
     {
-        $sql = "SELECT * FROM category WHERE deleted = 0";
-        return $this->connect->getList($sql);
+        $stmt = $this->connect->db->prepare("SELECT * FROM category WHERE deleted = 0 ORDER BY cat_id");
+        $stmt->execute();
+        return $stmt;
     }
 
+    // Lấy cả danh mục đã xóa mềm (controller kiểm tra cột deleted)
     public function getCategoryById($id)
     {
-        $sql = "SELECT * FROM category WHERE cat_id = '{$id}'";
-        return $this->connect->getInstance($sql);
+        $stmt = $this->connect->db->prepare("SELECT * FROM category WHERE cat_id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function insertCategory($id, $name)
     {
-        $sql = "INSERT INTO category (cat_id, cat_name, deleted) VALUES ('{$id}', '{$name}', 0)";
-        return $this->connect->exec($sql);
+        $stmt = $this->connect->db->prepare("INSERT INTO category (cat_id, cat_name, deleted) VALUES (?, ?, 0)");
+        return $stmt->execute([$id, $name]);
     }
 
-    public function updateCategory($oldId, $id, $name)
+    // Khóa chính (cat_id) không đổi khi sửa, chỉ cập nhật tên
+    public function updateCategory($id, $name)
     {
-        $sql = "UPDATE category SET cat_id = '{$id}', cat_name = '{$name}' WHERE cat_id = '{$oldId}'";
-        return $this->connect->exec($sql);
+        $stmt = $this->connect->db->prepare("UPDATE category SET cat_name = ? WHERE cat_id = ?");
+        return $stmt->execute([$name, $id]);
+    }
+
+    // Khôi phục danh mục đã xóa mềm với tên mới
+    public function restoreCategory($id, $name)
+    {
+        $stmt = $this->connect->db->prepare("UPDATE category SET cat_name = ?, deleted = 0 WHERE cat_id = ?");
+        return $stmt->execute([$name, $id]);
     }
 
     public function deleteCategory($id)
     {
-        $sql = "UPDATE category SET deleted = 1 WHERE cat_id = '{$id}'";
-        return $this->connect->exec($sql);
+        $stmt = $this->connect->db->prepare("UPDATE category SET deleted = 1 WHERE cat_id = ?");
+        return $stmt->execute([$id]);
     }
 }

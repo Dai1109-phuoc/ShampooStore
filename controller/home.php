@@ -1,5 +1,6 @@
 <?php
 require_once 'model/ModelShampoo.php';
+require_once 'model/ModelCategory.php';
 require_once 'model/hoadon.php';
 
 class Home
@@ -20,6 +21,60 @@ class Home
             $detail = $model->getShampooById($id);
             require_once 'view/home/product-detail.php';
         }
+    }
+
+    /* ---------------- Danh mục ---------------- */
+
+    public function category()
+    {
+        $catId = is_string($_GET['id'] ?? null) ? trim($_GET['id']) : '';
+        if (!preg_match('/^[A-Za-z0-9_-]{1,5}$/', $catId)) {
+            $this->redirect('index.php');
+        }
+        $cat = (new ModelCategory())->getCategoryById($catId);
+        if (!$cat || (int)$cat['deleted'] === 1) {
+            $this->redirect('index.php');
+        }
+
+        $perPage = 8;
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $found = (new ModelShampoo())->getShampoosByCategory($catId, $page, $perPage);
+        $items = $found['items'];
+        $total = $found['total'];
+
+        $totalPages = max(1, (int)ceil($total / $perPage));
+        if ($page > $totalPages) {
+            $this->redirect('?controller=Home&action=category&id=' . urlencode($catId) . '&page=' . $totalPages);
+        }
+
+        $categoryName = $cat['cat_name'];
+        require_once 'view/home/category.php';
+    }
+
+    /* ---------------- Tìm kiếm ---------------- */
+
+    public function search()
+    {
+        $keyword = is_string($_GET['keyword'] ?? null) ? trim($_GET['keyword']) : '';
+        $keyword = mb_substr($keyword, 0, 100);
+        $perPage = 8;
+        $page = max(1, (int)($_GET['page'] ?? 1));
+
+        $items = [];
+        $total = 0;
+        if ($keyword !== '') {
+            $found = (new ModelShampoo())->searchShampoos($keyword, $page, $perPage);
+            $items = $found['items'];
+            $total = $found['total'];
+        }
+
+        $totalPages = max(1, (int)ceil($total / $perPage));
+        // Trang vượt quá số trang hiện có thì chuyển về trang cuối
+        if ($page > $totalPages) {
+            $this->redirect('?controller=Home&action=search&keyword=' . urlencode($keyword) . '&page=' . $totalPages);
+        }
+
+        require_once 'view/home/search.php';
     }
 
     /* ---------------- Giỏ hàng ---------------- */

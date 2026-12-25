@@ -5,7 +5,7 @@ $routes = [
         'file'    => 'controller/home.php',
         'class'   => 'Home',
         'actions' => ['index', 'detail', 'addCart', 'cartDetail', 'updateCart', 'deleteSelected',
-                      'deleteCart', 'hoaDon', 'thanhToan', 'orderSuccess', 'toggleWishlist'],
+                      'deleteCart', 'hoaDon', 'thanhToan', 'orderSuccess', 'toggleWishlist', 'search', 'category'],
     ],
     'user' => [
         'file'    => 'controller/User.php',

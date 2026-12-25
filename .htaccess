@@ -1,3 +1,13 @@
 RewriteEngine On
-RewriteRule "index.html" "?controller=Home&action=index"
-RewriteRule "admin" "?controller=Admin&action=index"
+
+# Trang khách: /index.html -> trang chủ
+RewriteRule ^index\.html$ index.php?controller=Home&action=index [L]
+
+# Trang quản trị: /admin
+# Không có tham số  -> mở Dashboard admin
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^admin/?$ index.php?controller=Admin&action=index [L]
+
+# Có tham số (?controller=AdminShampoo&action=index...) -> giữ nguyên tham số
+RewriteCond %{QUERY_STRING} !^$
+RewriteRule ^admin/?$ index.php [L,QSA]

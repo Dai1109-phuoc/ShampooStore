@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (!isset($_SESSION['check']) || $_SESSION['check'] !== 'admin') {
+if (!isAdminSession()) {
     echo 'Bạn không phải Admin';
     return;
 }
