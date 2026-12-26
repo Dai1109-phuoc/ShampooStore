@@ -1,9 +1,14 @@
+-- CÀI MỚI: chỉ import file này (khi chưa có database shampoo)
+SET NAMES utf8mb4;
+CREATE DATABASE IF NOT EXISTS `shampoo` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `shampoo`;
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 24, 2026 at 05:59 AM
+-- Generation Time: Dec 26, 2026 at 06:52 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -18,7 +23,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `shampoostore`
+-- Database: `shampoo`
 --
 
 -- --------------------------------------------------------
@@ -314,3 +319,58 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+-- ===== BẢNG ĐƠN HÀNG =====
+CREATE TABLE IF NOT EXISTS `hoaDon` (
+  `Id_HoaDon` int(6) NOT NULL AUTO_INCREMENT,
+  `fullName` varchar(50) NOT NULL,
+  `Address` varchar(255) NOT NULL,
+  `Phone` varchar(12) NOT NULL,
+  `Total` int(10) NOT NULL,
+  `Create_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`Id_HoaDon`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `chiTietHD` (
+  `Id_ChiTiet` int(6) NOT NULL AUTO_INCREMENT,
+  `Id_HoaDon` int(6) NOT NULL,
+  `Id_Product` varchar(15) NOT NULL,
+  `Title` varchar(250) NOT NULL,
+  `Price` int(10) NOT NULL,
+  `Quantity` int(3) NOT NULL,
+  `Create_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`Id_ChiTiet`),
+  FOREIGN KEY (`Id_HoaDon`) REFERENCES `hoaDon` (`Id_HoaDon`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- Cột mới cho trang thanh toán kiểu Shopee
+ALTER TABLE `hoaDon`
+  MODIFY `Address` varchar(255) NOT NULL,
+  ADD COLUMN IF NOT EXISTS `Order_Code` varchar(30) NULL AFTER `Id_HoaDon`,
+  ADD COLUMN IF NOT EXISTS `Province` varchar(40) NOT NULL DEFAULT '' AFTER `Phone`,
+  ADD COLUMN IF NOT EXISTS `Payment_Method` varchar(20) NOT NULL DEFAULT 'cod' AFTER `Address`,
+  ADD COLUMN IF NOT EXISTS `Shipping_Code` varchar(10) NOT NULL DEFAULT '' AFTER `Payment_Method`,
+  ADD COLUMN IF NOT EXISTS `Shipping_Fee` int(10) NOT NULL DEFAULT 0 AFTER `Shipping_Code`,
+  ADD COLUMN IF NOT EXISTS `Voucher_Code` varchar(20) NOT NULL DEFAULT '' AFTER `Shipping_Fee`,
+  ADD COLUMN IF NOT EXISTS `Discount` int(10) NOT NULL DEFAULT 0 AFTER `Voucher_Code`,
+  ADD COLUMN IF NOT EXISTS `Subtotal` int(10) NOT NULL DEFAULT 0 AFTER `Discount`,
+  ADD COLUMN IF NOT EXISTS `Status` varchar(30) NOT NULL DEFAULT 'Chờ xác nhận' AFTER `Total`,
+  ADD UNIQUE KEY IF NOT EXISTS `uq_order_code` (`Order_Code`);
+
+-- ===== DỮ LIỆU BỔ SUNG =====
+-- Danh mục mới
+INSERT IGNORE INTO `category` (`cat_id`, `cat_name`, `deleted`) VALUES
+('ttbc', 'Tẩy tế bào chết', 0),
+('lkm', 'Lăn khử mùi', 0),
+('combo', 'Combo chăm sóc', 0);
+
+-- Sản phẩm trước đây chỉ gõ cứng trên trang chủ
+-- LƯU Ý: giá của SP13, SP14, SP15 là giá TẠM, hãy sửa lại trong trang quản trị
+INSERT IGNORE INTO `shampoo` (`shampoo_id`, `shampoo_name`, `description`, `price`, `img`, `br_id`, `cat_id`) VALUES
+('SP13', 'Dầu gội Dove phục hồi hư tổn', '', 150000, 'dau-goi-dove-phuc-hoi.jpg', 'D', 'dg'),
+('SP14', 'Sữa tắm Romano Classic', '', 160000, 'sua-tam-romano-classic.jpg', 'R', 'stn'),
+('SP15', 'Dầu gội bưởi Sunsilk', '', 140000, 'dau-goi-sunsilk-buoi.jpg', 'S', 'dgtd'),
+('SP16', 'Tẩy Tế Bào Chết Dove Hoa Anh Đào', 'Dung tích: 280g', 165000, 'tay-te-bao-chet-dove.jpg', 'D', 'ttbc'),
+('SP17', 'Lăn Khử Mùi Romano Classic', 'Dung tích: 50ml', 80000, 'lan-khu-mui-romano.jpg', 'R', 'lkm'),
+('SP18', 'Dầu gội Sunsilk 631ml', 'Dung tích: 631ml', 279000, 'dau-goi-sunsilk-631ml.jpg', 'S', 'dg'),
+('SP19', 'Combo Dầu Gội & Sữa Tắm Chăm Sóc Toàn Diện', '', 259000, 'combo-goi-tam.png', 'D', 'combo');

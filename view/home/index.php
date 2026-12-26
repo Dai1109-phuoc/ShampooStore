@@ -1,3 +1,11 @@
+<?php
+// Lấy toàn bộ sản phẩm một lần để dùng cho cả slider và các khối giới thiệu
+$result = $result->fetchAll(PDO::FETCH_ASSOC);
+$giaSP  = array_column($result, 'price', 'shampoo_id');
+$gia = function ($id) use ($giaSP) {
+    return isset($giaSP[$id]) ? number_format($giaSP[$id], 0, ',', '.') . 'đ' : 'Liên hệ';
+};
+?>
 <!--************************************
         Wrapper Start
 *************************************-->
@@ -206,22 +214,22 @@
                 <div class="row">
                     <div class="tg-featureditm">
                         <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 hidden-sm hidden-xs">
-                            <figure><img src="public/images/img-02.png" alt="image description"></figure>
+                            <figure><a href="?controller=Home&action=detail&id=SP19"><img src="public/images/img-02.png" alt="image description"></a></figure>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                             <div class="tg-featureditmcontent">
                                 <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">Combo Dầu Gội &amp; Sữa Tắm Chăm Sóc Toàn Diện</a></h3>
+                                    <h3><a href="?controller=Home&action=detail&id=SP19">Combo Dầu Gội &amp; Sữa Tắm Chăm Sóc Toàn Diện</a></h3>
                                 </div>
                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Dove</a></span>
                                 <span class="tg-stars"><span></span></span>
                                 <div class="tg-priceandbtn">
                                     <span class="tg-bookprice">
-                                        <ins>259.000đ</ins>
+                                        <ins><?php echo $gia('SP19'); ?></ins>
                                         <del>299.000đ</del>
                                     </span>
-                                    <a class="tg-btn tg-btnstyletwo tg-active" href="javascript:void(0);">
+                                    <a class="tg-btn tg-btnstyletwo tg-active" href="?controller=Home&action=detail&id=SP19">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
                                     </a>
@@ -262,10 +270,10 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/blog/img-01.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/blog/img-01.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP13"><img src="public/images/blog/img-01.jpg" alt="image description"></a></div>
+                                                    <div class="tg-backcover"><a href="?controller=Home&action=detail&id=SP13"><img src="public/images/blog/img-01.jpg" alt="image description"></a></div>
                                                 </div>
-                                                <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                                <a class="tg-btnaddtowishlist" href="?controller=Home&action=toggleWishlist&id=SP13">
                                                     <i class="icon-heart"></i>
                                                     <span>add to wishlist</span>
                                                 </a>
@@ -275,7 +283,7 @@
                                                     <li><a href="javascript:void(0);">Dầu gội</a></li>
                                                 </ul>
                                                 <div class="tg-booktitle">
-                                                    <h3><a href="javascript:void(0);">Dầu gội phục hồi hư tổn</a></h3>
+                                                    <h3><a href="?controller=Home&action=detail&id=SP13">Dầu gội phục hồi hư tổn</a></h3>
                                                 </div>
                                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Dove</a></span>
                                                 <span class="tg-stars"><span></span></span>
@@ -286,10 +294,10 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/blog/img-02.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/blog/img-02.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP14"><img src="public/images/blog/img-02.jpg" alt="image description"></a></div>
+                                                    <div class="tg-backcover"><a href="?controller=Home&action=detail&id=SP14"><img src="public/images/blog/img-02.jpg" alt="image description"></a></div>
                                                 </div>
-                                                <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                                <a class="tg-btnaddtowishlist" href="?controller=Home&action=toggleWishlist&id=SP14">
                                                     <i class="icon-heart"></i>
                                                     <span>add to wishlist</span>
                                                 </a>
@@ -299,7 +307,7 @@
                                                     <li><a href="javascript:void(0);">Sữa tắm nam</a></li>
                                                 </ul>
                                                 <div class="tg-booktitle">
-                                                    <h3><a href="javascript:void(0);">Sữa tắm Romano</a></h3>
+                                                    <h3><a href="?controller=Home&action=detail&id=SP14">Sữa tắm Romano</a></h3>
                                                 </div>
                                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Romano</a></span>
                                                 <span class="tg-stars"><span></span></span>
@@ -310,10 +318,10 @@
                                         <div class="tg-postbook">
                                             <figure class="tg-featureimg">
                                                 <div class="tg-bookimg">
-                                                    <div class="tg-frontcover"><img src="public/images/blog/img-03.jpg" alt="image description"></div>
-                                                    <div class="tg-backcover"><img src="public/images/blog/img-03.jpg" alt="image description"></div>
+                                                    <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP15"><img src="public/images/blog/img-03.jpg" alt="image description"></a></div>
+                                                    <div class="tg-backcover"><a href="?controller=Home&action=detail&id=SP15"><img src="public/images/blog/img-03.jpg" alt="image description"></a></div>
                                                 </div>
-                                                <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                                <a class="tg-btnaddtowishlist" href="?controller=Home&action=toggleWishlist&id=SP15">
                                                     <i class="icon-heart"></i>
                                                     <span>add to wishlist</span>
                                                 </a>
@@ -323,7 +331,7 @@
                                                     <li><a href="javascript:void(0);">Thảo dược</a></li>
                                                 </ul>
                                                 <div class="tg-booktitle">
-                                                    <h3><a href="javascript:void(0);">Dầu gội bưởi</a></h3>
+                                                    <h3><a href="?controller=Home&action=detail&id=SP15">Dầu gội bưởi</a></h3>
                                                 </div>
                                                 <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Sunsilk</a></span>
                                                 <span class="tg-stars"><span></span></span>
@@ -411,7 +419,7 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/blog/img-04.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP16"><img src="public/images/blog/img-04.jpg" alt="image description"></a></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
@@ -419,16 +427,16 @@
                                         </div>
                                         <strong class="tg-bookpage">Dung tích: 280g</strong>
                                         <strong class="tg-bookcategory">Danh mục: Da mặt </strong>
-                                        <strong class="tg-bookprice">Giá: 165.000đ</strong>
+                                        <strong class="tg-bookprice">Giá: <?php echo $gia('SP16'); ?></strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Tẩy Tế Bào Chết Dove Hoa Anh Đào</a></h3>
+                                        <h3><a href="?controller=Home&action=detail&id=SP16">Tẩy Tế Bào Chết Dove Hoa Anh Đào</a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Dove</a></span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                    <a class="tg-btn tg-btnstyletwo" href="?controller=Home&action=detail&id=SP16">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
                                     </a>
@@ -439,7 +447,7 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/blog/img-06.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP17"><img src="public/images/blog/img-06.jpg" alt="image description"></a></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
@@ -447,16 +455,16 @@
                                         </div>
                                         <strong class="tg-bookpage">Dung tích: 50ml</strong>
                                         <strong class="tg-bookcategory">Danh mục: Lăng nách</strong>
-                                        <strong class="tg-bookprice">Giá: 80.000đ</strong>
+                                        <strong class="tg-bookprice">Giá: <?php echo $gia('SP17'); ?></strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Lăn Khử Mùi Romano Classic</a></h3>
+                                        <h3><a href="?controller=Home&action=detail&id=SP17">Lăn Khử Mùi Romano Classic</a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Romano</a></span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                    <a class="tg-btn tg-btnstyletwo" href="?controller=Home&action=detail&id=SP17">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
                                     </a>
@@ -467,7 +475,7 @@
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="public/images/blog/img-05.jpg" alt="image description"></div>
+                                        <div class="tg-frontcover"><a href="?controller=Home&action=detail&id=SP18"><img src="public/images/blog/img-05.jpg" alt="image description"></a></div>
                                     </div>
                                     <div class="tg-hovercontent">
                                         <div class="tg-description">
@@ -475,16 +483,16 @@
                                         </div>
                                         <strong class="tg-bookpage">Dung tích: 631ml</strong>
                                         <strong class="tg-bookcategory">Danh mục: Dầu gội</strong>
-                                        <strong class="tg-bookprice">Giá: 279.000đ</strong>
+                                        <strong class="tg-bookprice">Giá: <?php echo $gia('SP18'); ?></strong>
                                         <div class="tg-ratingbox"><span class="tg-stars"><span></span></span></div>
                                     </div>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Dầu gội </a></h3>
+                                        <h3><a href="?controller=Home&action=detail&id=SP18">Dầu gội </a></h3>
                                     </div>
                                     <span class="tg-bookwriter">Brand: <a href="javascript:void(0);">Sunsilk</a></span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                    <a class="tg-btn tg-btnstyletwo" href="?controller=Home&action=detail&id=SP18">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
                                     </a>

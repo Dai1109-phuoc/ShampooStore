@@ -11,7 +11,7 @@ $windowStart = max(1, $page - 2);
 $windowEnd = min($totalPages, $windowStart + 4);
 $windowStart = max(1, $windowEnd - 4);
 ?>
-<div class="row">
+<div class="row sp-grid">
     <?php foreach ($items as $item) {
         $rawId = (string)($item['shampoo_id'] ?? '');
         $spId = urlencode($rawId);

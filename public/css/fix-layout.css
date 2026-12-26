@@ -1,0 +1,49 @@
+/* Căn chỉnh menu và thẻ sản phẩm. Nạp sau cùng nên ghi đè CSS của theme. */
+
+/* 1. Menu: bỏ các dấu chấm ngăn cách, mỗi mục đều nhau */
+#tg-nav .tg-navigation > ul > li > a:after { display: none; }
+
+@media (min-width: 992px) {
+  .tg-navigationarea > .container { width: 100%; max-width: 1600px; }
+  #tg-nav { font-size: 12px; }
+  #tg-nav .tg-navigation > ul { justify-content: center; }
+  #tg-nav .tg-navigation > ul > li { padding: 0; }
+  #tg-nav .tg-navigation > ul > li > a { padding: 16px 7px; }
+  .tg-navigationholder > .tg-wishlistandcart { margin-left: 6px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #tg-nav { font-size: 11px; }
+  #tg-nav .tg-navigation > ul > li > a { padding: 16px 4px; }
+}
+
+/* 2. Lưới sản phẩm (danh mục, tìm kiếm): các thẻ cùng hàng cao bằng nhau */
+.sp-grid { display: flex; flex-wrap: wrap; }
+.sp-grid:before, .sp-grid:after { display: none; }
+.sp-grid > div { display: flex; }
+.sp-grid .tg-postbook { display: flex; flex-direction: column; }
+.sp-grid .tg-postbookcontent { flex: 1; display: flex; flex-direction: column; }
+.sp-grid .tg-postbookcontent > * { float: none; }
+.sp-grid .tg-btn { margin-top: auto; }
+
+/* 3. Khung ảnh vuông bằng nhau, ảnh không bị méo hay cắt */
+.sp-grid .tg-bookimg img,
+.tg-bestsellingbooks .tg-bookimg img,
+.tg-newreleasebooks .tg-bookimg img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+}
+/* Bỏ vệt bóng xám giả gáy sách bên trái ảnh */
+.tg-frontcover:before { display: none; }
+
+/* 4. Tên sản phẩm luôn chiếm 2 dòng để thương hiệu, giá, nút thẳng hàng */
+.sp-grid .tg-booktitle h3,
+.tg-bestsellingbooks .tg-booktitle h3 {
+  line-height: 1.4;
+  height: 2.8em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sp-grid .tg-bookprice { margin-bottom: 12px; }
